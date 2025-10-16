@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
 
-import '../presentation/screen/front_screen.dart';
+import '../presentation/login/screen/front_screen.dart';
 import '../presentation/screen/main_screen.dart';
 
 class NavScreen {

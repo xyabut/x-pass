@@ -1,12 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:local_auth/local_auth.dart';
-import 'package:local_auth_android/local_auth_android.dart';
 import 'package:password_manager/presentation/widget/custom_button.dart';
-
-import 'main_screen.dart';
+import 'package:password_manager/presentation/widget/custom_pin_input.dart';
 
 class FrontScreen extends StatefulWidget {
   const FrontScreen({super.key});
@@ -16,7 +13,7 @@ class FrontScreen extends StatefulWidget {
 }
 
 class _FrontScreenState extends State<FrontScreen> {
-  final LocalAuthentication localAuth = LocalAuthentication();
+
 
   @override
   Widget build(BuildContext context) {
@@ -55,30 +52,19 @@ class _FrontScreenState extends State<FrontScreen> {
   }
 
   Future<void> _openLock() async {
+    final LocalAuthentication localAuth = LocalAuthentication();
+
+    bool isSupportedBioMetric = await localAuth.canCheckBiometrics;
     if (Platform.isWindows) {
-    } else {
-      bool isSupportedBioMetric = await localAuth.canCheckBiometrics;
-      List<BiometricType> availableBiometrics = await localAuth
-          .getAvailableBiometrics();
-      if (availableBiometrics.isNotEmpty) {
-        for (BiometricType type in availableBiometrics) {
-          print(type);
-          if (type == BiometricType.strong) {
-            bool isAuthenticate = await localAuth.authenticate(
-              localizedReason: "Tap finger to open lock",
-              authMessages: [
-                AndroidAuthMessages(
-                  signInTitle: "X-Pass Login"
-                )
-              ],
-              options: AuthenticationOptions(biometricOnly: true),
-            );
-            if (isAuthenticate) {
-              context.go("/main");
-            }
-          }
-        }
+      if (mounted) {
+        CustomPinInput.show(context, onComplete: (value) {
+
+      },);
       }
+    } else if (isSupportedBioMetric) {
+
+    } else {
+          if (mounted) CustomPinInput.show(context);
     }
   }
 }

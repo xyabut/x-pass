@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:password_manager/core/nav_screen.dart';
-import 'package:password_manager/presentation/screen/front_screen.dart';
 import 'package:password_manager/presentation/theme/theme_manager.dart';
 import 'package:password_manager/presentation/theme/themes.dart';
 import 'package:provider/provider.dart';
 
-void main() {
+Future main() async {
+  await dotenv.load(fileName: ".env");
   runApp(const MyApp());
 }
 

@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 
+import '../../core/colors.dart';
+
 final ThemeData lightTheme = ThemeData(
   brightness: Brightness.light,
   primaryColor: Colors.lightBlue,
   primarySwatch: Colors.lightBlue,
+  bottomSheetTheme: BottomSheetThemeData(
+    backgroundColor: CColor.popupLightBackground
+  ),
   textTheme: TextTheme(
     bodyMedium: _baseLightTextStyle,
     bodySmall: _baseLightTextStyle.copyWith(
@@ -28,6 +33,9 @@ final ThemeData darkTheme = ThemeData(
     brightness: Brightness.dark,
     primaryColor: Colors.orange,
     primarySwatch: Colors.orange,
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: CColor.popupDarkBackground
+    ),
     textTheme: TextTheme(
         bodyMedium: _baseDarkTextStyle,
         bodySmall: _baseDarkTextStyle.copyWith(
@@ -39,7 +47,7 @@ final ThemeData darkTheme = ThemeData(
         )
     ),
     colorScheme: ColorScheme.dark(
-        surface: Colors.black,
+        surface: Color(0xFF121212),
         primary: Colors.orange,
         secondary: Colors.orangeAccent.shade200
     )
